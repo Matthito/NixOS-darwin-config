@@ -34,7 +34,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.matth = import ./home.nix;
+          home-manager.users.matth = import ./home-manager.nix;
           home-manager.extraSpecialArgs = { inherit inputs; };
         }
       ];
