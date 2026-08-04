@@ -12,7 +12,6 @@
   environment.systemPackages = [
     pkgs.neovim
     pkgs.alacritty
-    pkgs.fish
     pkgs.starship
     pkgs.nerd-fonts.agave
     pkgs.mpd
