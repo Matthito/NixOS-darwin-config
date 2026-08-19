@@ -1,6 +1,67 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs,... }:
 
 {
+  programs.firefox = {
+    enable = true;
+    profiles.Matth = {
+
+       search.engines = {
+        "Nix Packages" = {
+          urls = [{
+            template = "https://search.nixos.org/packages";
+            params = [
+              { name = "type"; value = "packages"; }
+              { name = "query"; value = "{searchTerms}"; }
+            ];
+          }];
+
+          icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+          definedAliases = [ "@np" ];
+        };
+      };
+      search.force = true;
+
+
+      bookmarks = {
+        force = true;
+        settings = [
+        {
+          name = "youtube";
+          tags = [ "ytb" ];
+          keyword = "ytb";
+          url = "https://www.youtube.com/";
+
+        }
+      ];
+    };
+
+      extensions.packages = with inputs.firefox-addons.packages."aarch64-darwin"; [
+        bitwarden
+        ublock-origin
+        sponsorblock
+        darkreader
+        tridactyl
+        youtube-shorts-block
+      ];
+    };
+  };
+
+
+  programs.starship = {
+    enable = true;
+    # Configuration écrite dans ~/.config/starship.toml
+    settings = {
+      # add_newline = false;
+
+      # character = {
+      #   success_symbol = "[➜](bold green)";
+      #   error_symbol = "[➜](bold red)";
+      # };
+
+      # package.disabled = true;
+    };
+  };
+  
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "matth";
@@ -20,6 +81,9 @@
   home.packages = [
     pkgs.sherlock
     pkgs.ghunt
+    pkgs.holehe
+    pkgs.nerd-fonts.jetbrains-mono
+    pkgs.fastfetch
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
@@ -42,6 +106,7 @@
     enable = true;
     interactiveShellInit = ''
       set fish_greeting # Disable greeting
+      fastfetch
     '';
     plugins = [
       # Enable a plugin (here grc for colorized command output) from nixpkgs
@@ -71,6 +136,11 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
+
+    ".config/fastfetch" = {
+    source = ./fastfetch;
+    recursive = true;
+    }; 
   };
 
   # Home Manager can also manage your environment variables through
