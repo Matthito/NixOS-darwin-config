@@ -29,8 +29,7 @@
       "whatsapp"
       "virtualbox"
       "lunar-client"
-      "roblox"
-      "dysk"
+      "roblox" 
     ];
     onActivation = {
       autoUpdate = true;

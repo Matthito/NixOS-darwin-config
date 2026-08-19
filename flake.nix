@@ -8,7 +8,7 @@
 
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";      
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
@@ -29,11 +29,14 @@
       modules = [
         ./configuration.nix
         ./homebrew.nix
+        ./dependencies.nix
+        ./tools.nix
         nix-homebrew.darwinModules.nix-homebrew
         home-manager.darwinModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+           home-manager.backupFileExtension = "backup";
           home-manager.users.matth = import ./home-manager.nix;
           home-manager.extraSpecialArgs = { inherit inputs; };
         }
