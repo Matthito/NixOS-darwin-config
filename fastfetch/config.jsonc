@@ -11,6 +11,7 @@
     },
     "display": {
         "separator": " ",
+        "disableLinewrap": true,
         "constants": [
             "\u001b[38;2;81;188;254m\u001B[1m",    // {$1},
             "\u001b[38;2;105;181;254m\u001B[1m",   // {$2},

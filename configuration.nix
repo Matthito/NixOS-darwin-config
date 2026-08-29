@@ -19,6 +19,8 @@
     pkgs.vimPlugins.LazyVim
     pkgs.home-manager
     pkgs.python313Packages.pipx
+    pkgs.grc
+    pkgs.iterm2
   ];
 
   users.users.matth = {

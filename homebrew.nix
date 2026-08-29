@@ -20,8 +20,8 @@
       "discord"
       "protonvpn"
       "openhuman"
-      "docker"
-      "nvidia-geforce-now"
+      "docker-desktop"
+      "ngrok"
       "boosteroid"
       "curseforge"
       "krita"
@@ -29,7 +29,9 @@
       "whatsapp"
       "virtualbox"
       "lunar-client"
-      "roblox" 
+      "roblox"
+      "firefox"
+      "claude-code"
     ];
     onActivation = {
       autoUpdate = true;
