@@ -21,7 +21,16 @@
     pkgs.python313Packages.pipx
     pkgs.grc
     pkgs.iterm2
+    pkgs.dysk
+    pkgs.proton-pass
+    pkgs.llmfit
   ];
+  
+  #console = {
+      #font = "put right font here"
+      #keyMap = "fr"
+   # }
+
 
   users.users.matth = {
     name = "matth";

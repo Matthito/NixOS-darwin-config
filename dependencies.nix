@@ -17,6 +17,8 @@ in
     libraqm
     libxcb
     libavif
+    python312
   ];
 }
+#pillow (bunch of all depencies from libjpeg to python312)
 

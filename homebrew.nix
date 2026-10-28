@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ pkgs, inputs, ... }:
 {
   nix-homebrew = {
     enable = true;
@@ -11,27 +11,32 @@
     mutableTaps = false;
   };
 
+  environment.systemPackages = [ pkgs.nodejs ];
+
   homebrew = {
     enable = true;
     casks = [
+      "balenaetcher"
       "crossover"
       "claude"
       "modrinth"
       "discord"
       "protonvpn"
-      "openhuman"
       "docker-desktop"
       "ngrok"
       "boosteroid"
-      "curseforge"
       "krita"
-      "brave-browser"
       "whatsapp"
-      "virtualbox"
-      "lunar-client"
+      "utm"
+      "mos"
+      "ollama-app"
+      "obsidian"
+      "anki"
+      "cmake-app"
+      "finetune"
       "roblox"
-      "firefox"
       "claude-code"
+      "steam"
     ];
     onActivation = {
       autoUpdate = true;

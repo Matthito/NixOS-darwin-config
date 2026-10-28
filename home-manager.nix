@@ -1,5 +1,6 @@
 { config, pkgs, inputs,... }:
 
+
 {
   programs.firefox = {
     enable = true;
@@ -21,7 +22,6 @@
       };
       search.force = true;
 
-
       bookmarks = {
         force = true;
         settings = [
@@ -35,6 +35,8 @@
       ];
     };
 
+
+
       extensions.packages = with inputs.firefox-addons.packages."aarch64-darwin"; [
         bitwarden
         ublock-origin
@@ -46,6 +48,7 @@
     };
   };
 
+  home.sessionPath = [ "$HOME/.npm-global/bin" ];
 
   programs.starship = {
     enable = true;
