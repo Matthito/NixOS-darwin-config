@@ -16,26 +16,21 @@
   homebrew = {
     enable = true;
     casks = [
-      "balenaetcher"
       "crossover"
       "claude"
-      "modrinth"
       "discord"
-      "protonvpn"
-      "docker-desktop"
-      "ngrok"
       "boosteroid"
-      "krita"
       "whatsapp"
+      "krita"
       "utm"
       "mos"
       "ollama-app"
       "obsidian"
-      "anki"
       "cmake-app"
       "finetune"
       "roblox"
       "claude-code"
+      "google-gemini"
       "steam"
     ];
     onActivation = {
