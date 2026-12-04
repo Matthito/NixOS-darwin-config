@@ -15,6 +15,7 @@
     pkgs.nmap
     pkgs.cowsay
     pkgs.starship
+    pkgs.gh
     pkgs.nerd-fonts.agave
     pkgs.mpd
     pkgs.rmpc
